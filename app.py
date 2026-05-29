@@ -1,609 +1,770 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Maruti Suzuki | Drive The Future",
+    page_title="Maruti Suzuki | Premium Mobility",
     page_icon="🚗",
     layout="wide",
-    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
     """
     <style>
     :root {
-        --bg-primary: #050505;
-        --bg-secondary: #0b0b0b;
-        --bg-card: rgba(16, 16, 16, 0.88);
-        --bg-soft: rgba(24, 24, 24, 0.72);
-        --border-subtle: rgba(255,255,255,0.08);
-        --accent: #d91d22;
-        --accent-strong: #b31419;
-        --text-main: #ffffff;
-        --text-soft: #d0d0d0;
-        --shadow-strong: 0 30px 80px rgba(0,0,0,0.45);
+        --maruti-red: #E31837;
+        --maruti-red-soft: rgba(227,24,55,0.18);
+        --maruti-black: #111111;
+        --maruti-black-soft: #171717;
+        --maruti-white: #FFFFFF;
+        --maruti-gray: #B8B8B8;
+        --maruti-border: rgba(255,255,255,0.08);
+        --panel-bg: rgba(16,16,16,0.88);
+        --shadow-soft: 0 24px 60px rgba(0,0,0,0.35);
+        --shadow-red: 0 18px 40px rgba(227,24,55,0.22);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-        margin: 0;
-        background:
-            radial-gradient(circle at top, rgba(217,29,34,0.12), transparent 25%),
-            linear-gradient(180deg, #020202, #010101 38%, #000000);
-        color: var(--text-main);
-    }
-
+    body, html { margin: 0; padding: 0; }
     [data-testid="stAppViewContainer"] > .main {
-        background: transparent;
-    }
-
-    .premium-shell {
-        padding-bottom: 40px;
+        background:
+            radial-gradient(circle at top, rgba(227,24,55,0.17), transparent 26%),
+            linear-gradient(180deg, #040404, #010101 38%, #000000);
+        color: var(--maruti-white);
     }
 
     .top-nav {
         position: sticky;
-        top: 0;
+        top: 12px;
         z-index: 999;
-        margin: 18px auto 0 auto;
+        margin: 14px auto 0 auto;
         max-width: 1320px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 16px;
         padding: 14px 18px;
-        border: 1px solid var(--border-subtle);
         border-radius: 999px;
-        background: rgba(6,6,6,0.78);
-        backdrop-filter: blur(14px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(11,11,11,0.80);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.28);
     }
 
-    .brand-block {
+    .brand-wrap {
         display: flex;
         align-items: center;
         gap: 12px;
     }
 
-    .brand-mark {
-        width: 30px;
-        height: 30px;
+    .logo-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
         display: grid;
         place-items: center;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent), #ff5b60);
-        color: #fff;
         font-weight: 800;
-        font-size: 0.78rem;
-    }
-
-    .logo-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1;
-    }
-
-    .logo-text strong {
+        letter-spacing: 0.08em;
         color: #fff;
-        font-size: 1rem;
+        background: linear-gradient(180deg, #f04350, var(--maruti-red));
+    }
+
+    .brand-copy strong {
+        display: block;
+        color: #fff;
+        font-size: 0.95rem;
         letter-spacing: 0.16em;
         text-transform: uppercase;
     }
 
-    .logo-text span {
-        color: rgba(255,255,255,0.65);
-        font-size: 0.58rem;
-        letter-spacing: 0.2em;
+    .brand-copy span {
+        display: block;
+        margin-top: 3px;
+        color: rgba(255,255,255,0.64);
+        font-size: 0.57rem;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        margin-top: 5px;
     }
 
-    .top-nav-links {
+    .nav-links {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
         flex-wrap: wrap;
     }
 
-    .top-nav-links a {
+    .nav-links a {
         text-decoration: none;
         color: rgba(255,255,255,0.78);
-        font-size: 0.78rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
         padding: 10px 12px;
         border-radius: 999px;
-        transition: all 0.25s ease;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition: 0.22s ease;
     }
 
-    .top-nav-links a:hover {
+    .nav-links a:hover {
         color: #fff;
         background: rgba(255,255,255,0.08);
     }
 
-    .hero-section {
+    .site-shell {
         max-width: 1320px;
-        margin: 22px auto 0 auto;
-        min-height: 82vh;
-        border-radius: 30px;
-        overflow: hidden;
-        position: relative;
-        border: 1px solid rgba(255,255,255,0.08);
-        box-shadow: var(--shadow-strong);
-        background:
-            linear-gradient(110deg, rgba(0,0,0,0.82) 20%, rgba(0,0,0,0.34) 52%, rgba(0,0,0,0.76) 100%),
-            url('https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1600&q=80') center/cover;
+        margin: 0 auto;
+        padding: 18px 8px 36px 8px;
     }
 
-    .hero-overlay {
+    .hero-section {
+        margin-top: 18px;
+        border-radius: 30px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.08);
+        background:
+            linear-gradient(90deg, rgba(0,0,0,0.88) 24%, rgba(0,0,0,0.52) 60%, rgba(0,0,0,0.32) 100%),
+            url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1600&q=80') center/cover;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .hero-grid {
         display: grid;
-        grid-template-columns: 1.2fr 0.75fr;
-        gap: 18px;
-        align-items: end;
-        min-height: 82vh;
+        grid-template-columns: 1.2fr 0.76fr;
+        min-height: 75vh;
+        align-items: center;
+        gap: 24px;
         padding: 34px;
     }
 
-    .hero-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        max-width: 760px;
-        align-self: center;
+    .hero-copy h1 {
+        margin: 0;
+        color: var(--maruti-white);
+        font-size: clamp(3.1rem, 6.5vw, 5.4rem);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
     }
 
     .hero-copy .eyebrow {
         display: inline-flex;
         align-items: center;
-        width: fit-content;
-        gap: 10px;
         padding: 8px 12px;
         border-radius: 999px;
-        background: rgba(217,29,34,0.16);
-        border: 1px solid rgba(255,255,255,0.15);
-        color: #ffd6d7;
-        font-size: 0.68rem;
-        letter-spacing: 0.22em;
+        background: rgba(227,24,55,0.16);
+        border: 1px solid rgba(255,255,255,0.16);
+        color: #ffdade;
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
-    }
-
-    .hero-copy h1 {
-        margin: 0;
-        font-size: clamp(3.3rem, 7.6vw, 5.6rem);
-        line-height: 0.94;
-        letter-spacing: -0.04em;
-        color: #fff;
-        text-shadow: 0 10px 24px rgba(0,0,0,0.3);
+        margin-bottom: 16px;
     }
 
     .hero-copy p {
-        margin: 0;
-        max-width: 660px;
-        color: rgba(255,255,255,0.78);
-        font-size: 1.08rem;
-        line-height: 1.55;
+        margin: 16px 0 0 0;
+        max-width: 680px;
+        color: rgba(255,255,255,0.74);
+        font-size: 1.03rem;
+        line-height: 1.65;
     }
 
-    .cta-row {
+    .hero-actions {
         display: flex;
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
-        margin-top: 6px;
+        margin-top: 20px;
     }
 
-    .cta-primary, .cta-secondary {
+    .btn-primary, .btn-secondary {
         border-radius: 999px;
-        padding: 13px 18px;
+        padding: 13px 16px;
         text-decoration: none;
         font-weight: 800;
+        font-size: 0.84rem;
         border: 1px solid transparent;
-        transition: all 0.22s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cta-primary {
-        background: linear-gradient(180deg, #ff575f, #d91d22);
+    .btn-primary {
+        background: linear-gradient(180deg, #f14551, var(--maruti-red));
         color: #fff;
-        box-shadow: 0 10px 24px rgba(217,29,34,0.28);
+        box-shadow: var(--shadow-red);
     }
 
-    .cta-secondary {
-        border-color: rgba(255,255,255,0.24);
+    .btn-secondary {
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(255,255,255,0.18);
         color: #fff;
-        background: rgba(255,255,255,0.06);
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(4px);
     }
 
-    .hero-stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        align-self: end;
+    .btn-primary:hover, .btn-secondary:hover {
+        transform: translateY(-1px);
     }
 
-    .stat-card {
-        border-radius: 20px;
-        padding: 16px 18px;
-        backdrop-filter: blur(10px);
-        background: rgba(6,6,6,0.72);
-        border: 1px solid rgba(255,255,255,0.1);
-        box-shadow: 0 12px 30px rgba(0,0,0,0.28);
-    }
-
-    .stat-card .label {
-        display: block;
-        color: rgba(255,255,255,0.64);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.22em;
-        margin-bottom: 8px;
-    }
-
-    .stat-card .value {
-        display: block;
-        color: #fff;
-        font-size: 1.5rem;
-        font-weight: 800;
-    }
-
-    .section {
-        max-width: 1320px;
-        margin: 20px auto 0 auto;
-    }
-
-    .section-header {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        margin-bottom: 14px;
-        gap: 16px;
-    }
-
-    .section-header h2 {
-        margin: 0;
-        font-size: 2.1rem;
-        color: #fff;
-    }
-
-    .section-header p {
-        margin: 6px 0 0 0;
-        color: rgba(255,255,255,0.65);
-        max-width: 700px;
-    }
-
-    .card-grid, .feature-grid, .testimonial-grid {
-        display: grid;
-        gap: 16px;
-    }
-
-    .card-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .feature-grid {
-        grid-template-columns: repeat(5, 1fr);
-    }
-
-    .testimonial-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .panel {
-        background: rgba(14,14,14,0.82);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 24px;
-        box-shadow: 0 18px 40px rgba(0,0,0,0.24);
-        backdrop-filter: blur(10px);
-    }
-
-    .car-card {
-        padding: 16px;
+    .hero-panel {
         display: flex;
         flex-direction: column;
         gap: 12px;
     }
 
-    .car-card img {
-        width: 100%;
-        height: 190px;
-        object-fit: cover;
-        border-radius: 18px;
+    .hero-summary {
+        border-radius: 26px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(10,10,10,0.72);
+        backdrop-filter: blur(10px);
+        padding: 18px;
+        box-shadow: var(--shadow-soft);
     }
 
-    .car-meta {
+    .hero-summary .summary-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        margin-bottom: 12px;
     }
 
-    .car-title {
+    .hero-summary .summary-head h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        color: #fff;
+    }
+
+    .hero-summary .summary-head span {
+        padding: 5px 8px;
+        border-radius: 999px;
+        background: rgba(227,24,55,0.16);
+        color: #ffc3ca;
+        font-size: 0.54rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .hero-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .stat-item {
+        border-radius: 18px;
+        padding: 14px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item .value {
+        display: block;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.35rem;
+    }
+
+    .stat-item .label {
+        display: block;
+        margin-top: 6px;
+        color: rgba(255,255,255,0.62);
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .section-block {
+        margin-top: 22px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 16px;
+        margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
         margin: 0;
         color: #fff;
-        font-size: 1.2rem;
+        font-size: 2rem;
     }
 
-    .price-tag {
+    .section-heading p {
+        margin: 6px 0 0 0;
+        color: rgba(255,255,255,0.62);
+        max-width: 760px;
+        line-height: 1.55;
+    }
+
+    .model-grid, .why-grid, .review-grid {
+        display: grid;
+        gap: 14px;
+    }
+
+    .model-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .review-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card-panel {
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(14,14,14,0.84);
+        box-shadow: var(--shadow-soft);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card-panel img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 18px;
+        margin-bottom: 12px;
+    }
+
+    .card-panel .eyebrow-soft {
         display: inline-flex;
         align-items: center;
-        padding: 6px 9px;
+        width: fit-content;
+        padding: 5px 8px;
         border-radius: 999px;
-        background: rgba(217,29,34,0.16);
-        color: #ffb0b3;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        background: rgba(227,24,55,0.14);
+        color: #ffc4ca;
+        font-size: 0.52rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
     }
 
-    .meta-row {
+    .model-name {
+        margin: 10px 0 0 0;
+        color: #fff;
+        font-size: 1.18rem;
+    }
+
+    .model-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        color: rgba(255,255,255,0.72);
+        font-size: 0.78rem;
+    }
+
+    .model-details {
+        margin-top: 12px;
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
     }
 
     .pill {
-        padding: 6px 9px;
         border-radius: 999px;
+        padding: 5px 9px;
         background: rgba(255,255,255,0.06);
-        color: rgba(255,255,255,0.8);
-        font-size: 0.67rem;
+        color: rgba(255,255,255,0.78);
+        font-size: 0.61rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
 
-    .feature-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        color: rgba(255,255,255,0.78);
-        font-size: 0.9rem;
+    .model-list {
+        margin-top: 10px;
+        margin-bottom: 0;
+        padding-left: 18px;
+        color: rgba(255,255,255,0.76);
+        line-height: 1.6;
+        flex: 1;
+    }
+
+    .model-list li + li {
+        margin-top: 4px;
     }
 
     .learn-more {
-        margin-top: auto;
-        border-radius: 999px;
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        width: 100%;
         padding: 10px 12px;
-        border: 1px solid rgba(255,255,255,0.16);
-        background: #fff;
-        color: #111;
         text-decoration: none;
+        color: #111;
+        background: #fff;
         font-weight: 800;
-        text-align: center;
-    }
-
-    .why-card, .stat-banner, .testimonial-card, .booking-panel {
-        padding: 18px;
+        font-size: 0.77rem;
     }
 
     .why-card {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-height: 160px;
+        min-height: 200px;
+        gap: 12px;
     }
 
     .why-icon {
         width: 36px;
         height: 36px;
+        border-radius: 10px;
         display: grid;
         place-items: center;
-        border-radius: 10px;
-        background: linear-gradient(180deg, rgba(217,29,34,0.78), rgba(217,29,34,0.4));
+        background: linear-gradient(180deg, rgba(227,24,55,0.95), rgba(227,24,55,0.58));
         color: #fff;
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
 
-    .why-card h3, .testimonial-card h3, .booking-panel h3 {
+    .why-card h3 {
         margin: 0;
         color: #fff;
+        font-size: 1.05rem;
     }
 
-    .why-card p, .testimonial-card p, .booking-panel p, .footer-copy {
+    .why-card p {
         margin: 0;
-        color: rgba(255,255,255,0.72);
-        line-height: 1.5;
+        color: rgba(255,255,255,0.68);
+        line-height: 1.55;
     }
 
-    .stats-strip {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+    .review-card {
+        min-height: 220px;
     }
 
-    .stat-banner {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .stat-banner .number {
-        color: #fff;
-        font-size: 2rem;
-        font-weight: 900;
-    }
-
-    .stat-banner .descriptor {
-        color: rgba(255,255,255,0.66);
-        font-size: 0.9rem;
-    }
-
-    .testimonial-card {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .quote-mark {
-        color: rgba(217,29,34,0.9);
-        font-size: 1.4rem;
-        font-weight: 900;
-    }
-
-    .customer {
+    .review-head {
         display: flex;
         align-items: center;
         gap: 10px;
-        margin-top: auto;
+        margin-bottom: 12px;
     }
 
     .avatar {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
         display: grid;
         place-items: center;
-        border-radius: 999px;
-        background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.45));
+        background: linear-gradient(180deg, #fff, #d4d4d4);
         color: #111;
+        font-weight: 800;
+        font-size: 0.72rem;
+    }
+
+    .review-name {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .review-name strong {
+        color: #fff;
+        font-size: 0.85rem;
+    }
+
+    .review-name span {
+        color: rgba(255,255,255,0.56);
+        font-size: 0.68rem;
+    }
+
+    .stars {
+        color: #ffc857;
+        letter-spacing: 0.1em;
+        margin-top: 6px;
+    }
+
+    .review-card p {
+        margin: 0;
+        color: rgba(255,255,255,0.72);
+        line-height: 1.6;
+        flex: 1;
+    }
+
+    .split-layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 14px;
+    }
+
+    .calculator-card, .locator-card, .drive-card {
+        padding: 18px;
+    }
+
+    .summary-box {
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        margin-top: 12px;
+    }
+
+    .summary-box .metric-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+        gap: 12px;
+        color: rgba(255,255,255,0.74);
+    }
+
+    .summary-box .metric-value {
+        color: #fff;
+        font-size: 1.18rem;
         font-weight: 800;
     }
 
-    .form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+    .dealer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .dealer-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         gap: 12px;
-        margin-top: 14px;
-    }
-
-    .booking-panel .stTextInput > div > div > input,
-    .booking-panel .stSelectbox > div > div > div,
-    .booking-panel .stTextArea > div > textarea {
-        background: rgba(255,255,255,0.04);
-        color: #fff;
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 12px;
-    }
-
-    .booking-panel label, .booking-panel .stMarkdown {
-        color: rgba(255,255,255,0.82);
-    }
-
-    .footer-panel {
-        margin: 18px auto 0 auto;
-        max-width: 1320px;
-        border-radius: 26px;
+        padding: 12px 13px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.05);
         border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(7,7,7,0.94);
-        padding: 18px 18px 14px 18px;
+    }
+
+    .dealer-item strong {
+        display: block;
+        color: #fff;
+        font-size: 0.95rem;
+    }
+
+    .dealer-item span {
+        display: block;
+        margin-top: 4px;
+        color: rgba(255,255,255,0.62);
+        font-size: 0.72rem;
+    }
+
+    .dealer-item .tag {
+        display: inline-flex;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: rgba(227,24,55,0.16);
+        color: #ffc4ca;
+        font-size: 0.54rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .stSelectbox > div > div > div,
+    .stTextInput > div > div > input,
+    .stNumberInput > div > div > input,
+    .stDateInput > div > div > input,
+    .stTextArea > div > textarea {
+        background: rgba(255,255,255,0.04) !important;
+        color: #fff !important;
+        border: 1px solid rgba(255,255,255,0.12) !important;
+        border-radius: 12px !important;
+    }
+
+    .stMarkdown label, .stMarkdown p, .stMarkdown h3,
+    .stSelectbox label,
+    .stTextInput label,
+    .stNumberInput label,
+    .stDateInput label,
+    .stTextArea label {
+        color: rgba(255,255,255,0.88) !important;
+    }
+
+    .footer-section {
+        margin-top: 24px;
+        border-radius: 28px;
+        padding: 18px 18px 16px 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(10,10,10,0.9);
         display: flex;
         justify-content: space-between;
         gap: 16px;
         align-items: center;
     }
 
-    .footer-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+    .footer-copy p {
+        margin: 0;
+        color: rgba(255,255,255,0.68);
+        line-height: 1.5;
     }
 
-    .social-row {
+    .social-badges {
         display: flex;
         gap: 10px;
-        align-items: center;
+        flex-wrap: wrap;
     }
 
-    .social-icon {
+    .social-badges span {
+        display: inline-grid;
+        place-items: center;
         width: 30px;
         height: 30px;
         border-radius: 999px;
-        display: grid;
-        place-items: center;
+        background: rgba(255,255,255,0.07);
         color: #fff;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.1);
-        font-size: 0.72rem;
+        font-size: 0.64rem;
         font-weight: 800;
+        border: 1px solid rgba(255,255,255,0.1);
     }
 
     @media (max-width: 1000px) {
-        .hero-overlay { grid-template-columns: 1fr; }
-        .card-grid { grid-template-columns: repeat(2, 1fr); }
-        .feature-grid { grid-template-columns: repeat(2, 1fr); }
-        .testimonial-grid { grid-template-columns: 1fr; }
-        .stats-strip { grid-template-columns: 1fr; }
+        .hero-grid, .split-layout { grid-template-columns: 1fr; }
+        .model-grid { grid-template-columns: repeat(2, 1fr); }
+        .why-grid { grid-template-columns: repeat(2, 1fr); }
+        .review-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
         .top-nav { border-radius: 24px; align-items: flex-start; }
-        .top-nav-links { width: 100%; justify-content: flex-start; }
-        .card-grid { grid-template-columns: 1fr; }
-        .form-grid { grid-template-columns: 1fr; }
-        .footer-panel { flex-direction: column; align-items: flex-start; }
+        .nav-links { width: 100%; }
+        .model-grid, .why-grid { grid-template-columns: 1fr; }
+        .footer-section { flex-direction: column; align-items: flex-start; }
+        .site-shell { padding: 16px 6px 30px 6px; }
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-# Navigation
 st.markdown(
     """
     <div class="top-nav">
-        <div class="brand-block">
-            <div class="brand-mark">MS</div>
-            <div class="logo-text">
+        <div class="brand-wrap">
+            <div class="logo-badge">MS</div>
+            <div class="brand-copy">
                 <strong>Maruti Suzuki</strong>
                 <span>Premium Mobility</span>
             </div>
         </div>
-        <div class="top-nav-links">
+        <div class="nav-links">
             <a href="#home">Home</a>
-            <a href="#cars">Cars</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#models">Latest Models</a>
+            <a href="#why-maruti">Why Maruti</a>
+            <a href="#reviews">Customer Reviews</a>
+            <a href="#finance">Finance</a>
+            <a href="#locator">Dealer Locator</a>
+            <a href="#test-drive">Test Drive</a>
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-with st.container():
-    st.markdown('<div id="home"></div>', unsafe_allow_html=True)
-    st.markdown(
-        """
+st.markdown('<div id="home"></div>', unsafe_allow_html=True)
+
+st.markdown(
+    """
+    <div class="site-shell">
         <section class="hero-section">
-            <div class="hero-overlay">
+            <div class="hero-grid">
                 <div class="hero-copy">
-                    <div class="eyebrow">✨ Luxury Performance • Premium Innovation</div>
+                    <div class="eyebrow">India's Most Trusted Automotive Brand</div>
                     <h1>Drive The Future With Maruti Suzuki</h1>
-                    <p>India's most trusted automobile brand with innovation, safety and performance. Experience a refined drive built for modern roads and ambitious journeys.</p>
-                    <div class="cta-row">
-                        <a class="cta-primary" href="#cars">Explore Cars</a>
-                        <a class="cta-secondary" href="#contact">Book Test Drive</a>
+                    <p>Delivering smart mobility, advanced safety, and premium comfort through a line-up engineered for India's roads. Experience refined design, superior efficiency, and nationwide service confidence.</p>
+                    <div class="hero-actions">
+                        <a class="btn-primary" href="#models">Explore Models</a>
+                        <a class="btn-secondary" href="#test-drive">Book Test Drive</a>
                     </div>
                 </div>
-                <div class="hero-stats">
-                    <div class="stat-card">
-                        <span class="label">Experience</span>
-                        <span class="value">40+ Years</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="label">Innovation</span>
-                        <span class="value">Smart Tech</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="label">Road Presence</span>
-                        <span class="value">25M+</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="label">Service</span>
-                        <span class="value">4000+ Centers</span>
+                <div class="hero-panel">
+                    <div class="hero-summary">
+                        <div class="summary-head">
+                            <h2>Corporate Performance</h2>
+                            <span>2026</span>
+                        </div>
+                        <div class="hero-stat-grid">
+                            <div class="stat-item"><span class="value">40+</span><span class="label">Years of Trust</span></div>
+                            <div class="stat-item"><span class="value">25M+</span><span class="label">Customers</span></div>
+                            <div class="stat-item"><span class="value">4,000+</span><span class="label">Service Centers</span></div>
+                            <div class="stat-item"><span class="value">45</span><span class="label">Models Across India</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-        """,
-        unsafe_allow_html=True,
-    )
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
-# Featured Cars Section
-st.markdown('<div id="cars"></div>', unsafe_allow_html=True)
+latest_models = [
+    {
+        "name": "Swift",
+        "starting_price": "₹6.49 Lakh*",
+        "fuel": "Petrol | CNG",
+        "image": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+        "features": ["1.2L Dual Jet Engine", "SmartPlay Studio", "6 Airbags"],
+        "variant": "Hatchback",
+    },
+    {
+        "name": "Baleno",
+        "starting_price": "₹6.66 Lakh*",
+        "fuel": "Petrol | Hybrid",
+        "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80",
+        "features": ["CVT Automatic", "Premium Cabin", "Advanced Safety"],
+        "variant": "Sedan",
+    },
+    {
+        "name": "Fronx",
+        "starting_price": "₹7.51 Lakh*",
+        "fuel": "Petrol",
+        "image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+        "features": ["SUV Styling", "LED Lighting", "Connected Tech"],
+        "variant": "Compact SUV",
+    },
+    {
+        "name": "Brezza",
+        "starting_price": "₹8.34 Lakh*",
+        "fuel": "Petrol | Diesel",
+        "image": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
+        "features": ["360° View Camera", "Comfort Seats", "Stability Control"],
+        "variant": "SUV",
+    },
+    {
+        "name": "Grand Vitara",
+        "starting_price": "₹10.70 Lakh*",
+        "fuel": "Petrol | Hybrid",
+        "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+        "features": ["All-Grip AWD", "Panoramic Sunroof", "Adaptive Cruise"],
+        "variant": "Premium SUV",
+    },
+    {
+        "name": "Jimny",
+        "starting_price": "₹12.74 Lakh*",
+        "fuel": "Petrol",
+        "image": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80",
+        "features": ["4WD Adventure", "Waterproof Cabin", "Rugged Design"],
+        "variant": "Off-Roader",
+    },
+    {
+        "name": "Dzire",
+        "starting_price": "₹6.79 Lakh*",
+        "fuel": "Petrol | CNG",
+        "image": "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80",
+        "features": ["Compact Sedan", "Fuel Saver", "City Comfort"],
+        "variant": "Sedan",
+    },
+    {
+        "name": "Ertiga",
+        "starting_price": "₹8.84 Lakh*",
+        "fuel": "Petrol | CNG",
+        "image": "https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=900&q=80",
+        "features": ["7-Seater MPV", "Flexible Cabin", "Family Comfort"],
+        "variant": "Multi-Purpose Vehicle",
+    },
+]
+
+st.markdown('<div id="models"></div>', unsafe_allow_html=True)
 st.markdown(
     """
-    <div class="section">
-        <div class="section-header">
+    <div class="site-shell section-block">
+        <div class="section-heading">
             <div>
-                <h2>Featured Cars</h2>
-                <p>Discover premium hatchbacks, sedans, SUVs and compact crossovers engineered for comfort, safety and control.</p>
+                <h2>Latest Models</h2>
+                <p>Modern mobility solutions across hatchback, sedan, SUV, and MPV segments with premium design, low running costs, and a connected ownership experience.</p>
             </div>
         </div>
     </div>
@@ -611,87 +772,38 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-featured_cars = [
-    {
-        "name": "Swift",
-        "price": "₹6.49 Lakh*",
-        "fuel": "Petrol | CNG",
-        "features": ["1.2L Dual Jet Engine", "7-inch SmartPlay Studio", "6 Airbags"],
-        "image": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-        "name": "Baleno",
-        "price": "₹6.66 Lakh*",
-        "fuel": "Petrol | Hybrid",
-        "features": ["Smooth CVT Automatic", "Smart Cruise Control", "9-inch Infotainment"],
-        "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-        "name": "Brezza",
-        "price": "₹8.34 Lakh*",
-        "fuel": "Petrol | Diesel",
-        "features": ["Bold SUV Design", "360° Camera", "Electronic Stability"],
-        "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-        "name": "Fronx",
-        "price": "₹7.51 Lakh*",
-        "fuel": "Petrol",
-        "features": ["Rugged City SUV", "LED Headlamps", "Premium Upholstery"],
-        "image": "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-        "name": "Grand Vitara",
-        "price": "₹10.70 Lakh*",
-        "fuel": "Petrol | Strong Hybrid",
-        "features": ["All-Grip AWD", "Panoramic Sunroof", "Adaptive Cruise"],
-        "image": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
-    },
-    {
-        "name": "Jimny",
-        "price": "₹12.74 Lakh*",
-        "fuel": "Petrol",
-        "features": ["Off-Road Ready", "Manual 4WD", "Adventure Cabin"],
-        "image": "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=900&q=80",
-    },
-]
-
-cols = st.columns(3)
-for i, car in enumerate(featured_cars):
-    with cols[i % 3]:
+model_cols = st.columns(4)
+for index, model in enumerate(latest_models):
+    with model_cols[index % 4]:
         st.markdown(
             f"""
-            <div class="panel car-card">
-                <img src="{car['image']}" alt="{car['name']}" />
-                <div class="car-meta">
-                    <div>
-                        <p class="price-tag">{car['price']}</p>
-                        <h3 class="car-title">{car['name']}</h3>
-                    </div>
+            <div class="card-panel">
+                <img src="{model['image']}" alt="{model['name']}" />
+                <div class="eyebrow-soft">{model['variant']}</div>
+                <h3 class="model-name">{model['name']}</h3>
+                <div class="model-meta">
+                    <span>{model['starting_price']}</span>
+                    <span>{model['fuel']}</span>
                 </div>
-                <div class="meta-row">
-                    <span class="pill">{car['fuel']}</span>
-                </div>
-                <div class="feature-list">
-                    <div>• {car['features'][0]}</div>
-                    <div>• {car['features'][1]}</div>
-                    <div>• {car['features'][2]}</div>
-                </div>
-                <a class="learn-more" href="#contact">Learn More</a>
+                <ul class="model-list">
+                    <li>{model['features'][0]}</li>
+                    <li>{model['features'][1]}</li>
+                    <li>{model['features'][2]}</li>
+                </ul>
+                <a class="learn-more" href="#test-drive">Learn More</a>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-# Why Choose Section
-st.markdown('<div id="services"></div>', unsafe_allow_html=True)
+st.markdown('<div id="why-maruti"></div>', unsafe_allow_html=True)
 st.markdown(
     """
-    <div class="section">
-        <div class="section-header">
+    <div class="site-shell section-block">
+        <div class="section-heading">
             <div>
-                <h2>Why Choose Maruti Suzuki</h2>
-                <p>Trusted across generations for dependable engineering, low maintenance, and a nationwide support network.</p>
+                <h2>Why Maruti Suzuki</h2>
+                <p>Trusted engineering, a nationwide service ecosystem, and vehicles built for performance, efficiency, and changes in the road ahead.</p>
             </div>
         </div>
     </div>
@@ -699,20 +811,19 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-why_choose = [
-    ("🛡️", "Safety", "Advanced safety packages with airbags, ABS, ESC and intelligent braking across the lineup."),
-    ("⚙️", "Reliability", "Engineered for Indian roads with durable performance and long lifecycle ownership."),
-    ("🔧", "Service Network", "Over 4,000 service centers and a trusted workshop ecosystem for every mile."),
-    ("⛽", "Fuel Efficiency", "Best-in-class mileage and lower running costs for city and highway drives."),
-    ("💡", "Technology", "Smart infotainment, connected mobility, and intuitive driver assistance features."),
+why_items = [
+    ("🛡️", "Safety First", "Advanced airbags, electronic stability, and braking systems across every segment."),
+    ("⚙️", "Reliability", "Durable drivetrains and long-term ownership confidence for Indian roads."),
+    ("🔧", "Service Network", "4,000+ service centers and trained specialists for every service milestone."),
+    ("⛽", "Fuel Efficiency", "Smart engines engineered to reduce running costs and maximize mileage."),
 ]
 
-feature_cols = st.columns(5)
-for col, (icon, title, description) in zip(feature_cols, why_choose):
-    with col:
+why_cols = st.columns(4)
+for index, (icon, title, description) in enumerate(why_items):
+    with why_cols[index % 4]:
         st.markdown(
             f"""
-            <div class="panel why-card">
+            <div class="card-panel why-card">
                 <div class="why-icon">{icon}</div>
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -721,50 +832,14 @@ for col, (icon, title, description) in zip(feature_cols, why_choose):
             unsafe_allow_html=True,
         )
 
-# Statistics Section
-st.markdown('<div id="about"></div>', unsafe_allow_html=True)
+st.markdown('<div id="reviews"></div>', unsafe_allow_html=True)
 st.markdown(
     """
-    <div class="section">
-        <div class="section-header">
+    <div class="site-shell section-block">
+        <div class="section-heading">
             <div>
-                <h2>Maruti Suzuki in Numbers</h2>
-                <p>A legacy of trust, intelligent mobility, and customer-first service across the country.</p>
-            </div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-stats = [
-    ("40+", "Years Trust", "Built over decades of dependable performance"),
-    ("25M+", "Customers", "A nationwide family of motorists and drivers"),
-    ("4000+", "Service Centers", "Reliable service support across every region"),
-]
-
-stat_cols = st.columns(3)
-for col, (number, label, descriptor) in zip(stat_cols, stats):
-    with col:
-        st.markdown(
-            f"""
-            <div class="panel stat-banner">
-                <div class="number">{number}</div>
-                <div class="descriptor">{label}</div>
-                <p class="footer-copy">{descriptor}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-# Testimonials
-st.markdown(
-    """
-    <div class="section">
-        <div class="section-header">
-            <div>
-                <h2>Customer Testimonials</h2>
-                <p>Drivers love the comfort, confidence, and premium service experience that comes with Maruti Suzuki.</p>
+                <h2>Customer Reviews</h2>
+                <p>Real ownership stories from drivers who value comfort, service quality, and the confidence of a Maruti Suzuki experience.</p>
             </div>
         </div>
     </div>
@@ -773,40 +848,52 @@ st.markdown(
 )
 
 reviews = [
-    ("“The Baleno feels luxurious, efficient, and incredibly easy to drive in the city. The service experience has always been premium.”", "Neha Sharma", "Urban Driver"),
-    ("“The Grand Vitara gives us a premium SUV feel with excellent reliability. Every trip feels confident and comfortable.”", "Rohit Menon", "Family Owner"),
-    ("“From booking to delivery, every interaction felt polished. Maruti Suzuki still delivers value and trust.”", "Anita Verma", "First-Time Buyer"),
+    {
+        "name": "Kavya Rao",
+        "location": "Bengaluru",
+        "quote": "The Grand Vitara delivers a commanding road presence. The premium interiors, efficient performance, and service support feel truly premium.",
+    },
+    {
+        "name": "Aarav Mehta",
+        "location": "Mumbai",
+        "quote": "Baleno continues to be the perfect city sedan for me—comfortable, refined, and simple to maintain. The ownership experience is excellent.",
+        
+    },
+    {
+        "name": "Priya Nair",
+        "location": "Chennai",
+        "quote": "The Ertiga has been a game changer for our family. Spacious, dependable, and backed by a superb service network.",
+    },
 ]
 
 review_cols = st.columns(3)
-for col, (quote, name, role) in zip(review_cols, reviews):
-    with col:
+for index, review in enumerate(reviews):
+    with review_cols[index % 3]:
         st.markdown(
             f"""
-            <div class="panel testimonial-card">
-                <div class="quote-mark">“</div>
-                <p>{quote}</p>
-                <div class="customer">
-                    <div class="avatar">{name[0]}</div>
-                    <div>
-                        <h3 style="font-size: 0.96rem;">{name}</h3>
-                        <p style="font-size: 0.78rem; color: rgba(255,255,255,0.6);">{role}</p>
+            <div class="card-panel review-card">
+                <div class="review-head">
+                    <div class="avatar">{review['name'].split()[0][0]}{review['name'].split()[1][0]}</div>
+                    <div class="review-name">
+                        <strong>{review['name']}</strong>
+                        <span>{review['location']}</span>
                     </div>
                 </div>
+                <div class="stars">★★★★★</div>
+                <p>{review['quote']}</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-# Booking Form
-st.markdown('<div id="contact"></div>', unsafe_allow_html=True)
+st.markdown('<div id="finance"></div>', unsafe_allow_html=True)
 st.markdown(
     """
-    <div class="section">
-        <div class="section-header">
+    <div class="site-shell section-block">
+        <div class="section-heading">
             <div>
-                <h2>Book a Test Drive</h2>
-                <p>Experience Maruti Suzuki up close. Share your details and our team will help schedule your premium test drive.</p>
+                <h2>Finance Calculator</h2>
+                <p>Estimate your monthly EMI and total ownership cost with a simple financing planning tool built for confident purchasing decisions.</p>
             </div>
         </div>
     </div>
@@ -814,61 +901,217 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-with st.container():
+finance_col, finance_summary = st.columns([1.05, 0.95])
+
+with finance_col:
+    with st.container():
+        st.markdown(
+            """
+            <div class="card-panel calculator-card">
+                <div class="eyebrow-soft">Loan Planning</div>
+                <h3 class="model-name">Estimate Your EMI</h3>
+                <p style="color: rgba(255,255,255,0.7); margin: 8px 0 0 0; line-height: 1.55;">Select your budget, tenure, and rate to understand monthly repayments on your preferred Maruti model.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with st.form("finance_calculator"):
+        loan_amount = st.number_input("Car Loan Amount (₹)", min_value=100000, max_value=5000000, value=800000, step=10000)
+        annual_rate = st.slider("Interest Rate (%)", min_value=6.0, max_value=18.0, value=9.5, step=0.1)
+        tenure_years = st.slider("Loan Tenure (Years)", min_value=1, max_value=7, value=5, step=1)
+        calc_submitted = st.form_submit_button("Calculate EMI", use_container_width=True)
+
+    if calc_submitted:
+        monthly_rate = annual_rate / 100 / 12
+        total_months = tenure_years * 12
+        emi = loan_amount * monthly_rate * ((1 + monthly_rate) ** total_months) / (((1 + monthly_rate) ** total_months) - 1)
+        total_payable = emi * total_months
+        total_interest = total_payable - loan_amount
+        st.session_state["finance_result"] = {
+            "emi": emi,
+            "total_payable": total_payable,
+            "total_interest": total_interest,
+        }
+
+with finance_summary:
+    result = st.session_state.get("finance_result")
     st.markdown(
         """
-        <div class="panel booking-panel">
-            <h3>Test Drive Booking Form</h3>
-            <p>Fill in your preferred details to request a personalized consultation.</p>
+        <div class="card-panel calculator-card">
+            <div class="eyebrow-soft">Finance Summary</div>
+            <h3 class="model-name">Repayment Snapshot</h3>
+            <p style="color: rgba(255,255,255,0.7); margin: 8px 0 0 0; line-height: 1.55;">Your financing outlook updates instantly as you adjust purchase price and tenure.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if result:
+        st.markdown(
+            f"""
+            <div class="summary-box">
+                <div class="metric-row"><span>Estimated Monthly EMI</span><span class="metric-value">₹{result['emi']:,.0f}</span></div>
+                <div class="metric-row"><span>Total Payable</span><span class="metric-value">₹{result['total_payable']:,.0f}</span></div>
+                <div class="metric-row"><span>Total Interest</span><span class="metric-value">₹{result['total_interest']:,.0f}</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            """
+            <div class="summary-box">
+                <div class="metric-row"><span>Estimated Monthly EMI</span><span class="metric-value">₹0</span></div>
+                <div class="metric-row"><span>Total Payable</span><span class="metric-value">₹0</span></div>
+                <div class="metric-row"><span>Total Interest</span><span class="metric-value">₹0</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+st.markdown('<div id="locator"></div>', unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="site-shell section-block">
+        <div class="section-heading">
+            <div>
+                <h2>Dealer Locator</h2>
+                <p>Find your nearest Maruti Suzuki dealership and connect with authorized sales, service, and finance specialists in your city.</p>
+            </div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+locator_data = {
+    "Mumbai": [
+        ("Maruti Suzuki Arena - Andheri", "Service + Sales • 24/7 Assistance", "Open 9:00 AM - 7:00 PM"),
+        ("Maruti Suzuki True Value - Thane", "Pre-owned + Finance Support", "Open 10:00 AM - 6:00 PM"),
+    ],
+    "Delhi": [
+        ("Maruti Suzuki Arena - Gurgaon", "Highline SUV & Sedan Experience", "Open 9:00 AM - 8:00 PM"),
+        ("Maruti Suzuki - Najafgarh", "Test Drive & Service", "Open 9:00 AM - 6:30 PM"),
+    ],
+    "Bengaluru": [
+        ("Maruti Suzuki Arena - Whitefield", "Smart Mobility & Service", "Open 9:00 AM - 7:00 PM"),
+        ("Maruti Suzuki - Electronic City", "Fleet & Corporate Mobility", "Open 10:00 AM - 6:00 PM"),
+    ],
+    "Chennai": [
+        ("Maruti Suzuki Arena - Anna Nagar", "Family Mobility & Premium Sales", "Open 9:00 AM - 7:30 PM"),
+        ("Maruti Suzuki - Velachery", "After-Sales & Finance", "Open 9:00 AM - 6:00 PM"),
+    ],
+}
+
+locator_city = st.selectbox("Choose City", list(locator_data.keys()), index=0)
+selected_dealers = locator_data[locator_city]
+
+locator_cols = st.columns(2)
+with locator_cols[0]:
+    st.markdown(
+        f"""
+        <div class="card-panel locator-card">
+            <div class="eyebrow-soft">Network</div>
+            <h3 class="model-name">{locator_city} Dealerships</h3>
+            <p style="color: rgba(255,255,255,0.72); margin: 10px 0 0 0; line-height: 1.6;">Select a location to view partner dealerships with direct sales, service, and finance support.</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-with st.form("test_drive_form"):
-    cols_form = st.columns(2)
-    with cols_form[0]:
-        name = st.text_input("Name", placeholder="Aarav Mehta")
-        email = st.text_input("Email", placeholder="aarav@example.com")
-    with cols_form[1]:
-        phone = st.text_input("Phone", placeholder="+91 98765 43210")
-        city = st.text_input("City", placeholder="Mumbai")
-
-    preferred_car = st.selectbox(
-        "Preferred Car",
-        ["Swift", "Baleno", "Brezza", "Fronx", "Grand Vitara", "Jimny"],
+with locator_cols[1]:
+    dealer_items = "".join(
+        f"""
+        <div class="dealer-item">
+            <div>
+                <strong>{dealer_name}</strong>
+                <span>{dealer_tag}</span>
+            </div>
+            <div class="tag">{dealer_time}</div>
+        </div>
+        """
+        for dealer_name, dealer_tag, dealer_time in selected_dealers
+    )
+    st.markdown(
+        f"""
+        <div class="card-panel locator-card">
+            <div class="eyebrow-soft">Live Coverage</div>
+            <h3 class="model-name">Authorized Center Details</h3>
+            <div class="dealer-list">{dealer_items}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    submitted = st.form_submit_button("Book Test Drive", use_container_width=True)
-
-    if submitted:
-        st.success(
-            f"Thank you {name}! Your test drive request for the {preferred_car} in {city} has been received. Our team will contact you shortly."
-        )
-
-# Footer
+st.markdown('<div id="test-drive"></div>', unsafe_allow_html=True)
 st.markdown(
     """
-    <div class="footer-panel">
-        <div class="footer-meta">
-            <div class="brand-block" style="margin-bottom: 2px;">
-                <div class="brand-mark">MS</div>
-                <div class="logo-text">
+    <div class="site-shell section-block">
+        <div class="section-heading">
+            <div>
+                <h2>Test Drive Form</h2>
+                <p>Book a personalized experience with a Maruti Suzuki specialist. Choose your preferred model and preferred city for a premium showroom consultation.</p>
+            </div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+form_cols = st.columns([1.0, 0.95])
+with form_cols[0]:
+    with st.form("maruti_test_drive_form"):
+        name = st.text_input("Full Name", placeholder="Aarav Mehta")
+        email = st.text_input("Email Address", placeholder="aarav@example.com")
+        phone = st.text_input("Phone Number", placeholder="+91 98765 43210")
+        city = st.text_input("City", placeholder="Mumbai")
+        preferred_model = st.selectbox("Preferred Model", [model["name"] for model in latest_models])
+        booking_time = st.date_input("Preferred Test Drive Date")
+        notes = st.text_area("Additional Requirements", placeholder="Preferred variant, finance assistance, or demo details")
+        submitted = st.form_submit_button("Request Test Drive", use_container_width=True)
+
+        if submitted:
+            st.success(f"Thank you {name}. Your {preferred_model} test drive request has been received. Our team will contact you shortly.")
+
+with form_cols[1]:
+    st.markdown(
+        """
+        <div class="card-panel drive-card">
+            <div class="eyebrow-soft">Why Choose a Test Drive</div>
+            <h3 class="model-name">Corporate Ownership Experience</h3>
+            <p style="color: rgba(255,255,255,0.72); line-height: 1.6; margin: 10px 0 0 0;">Evaluate comfort, safety, performance, and premium features with expert support. Every test drive is structured to match your daily commute and driving style.</p>
+            <div class="summary-box" style="margin-top: 14px;">
+                <div class="metric-row"><span>Service Consultation</span><span class="metric-value">Included</span></div>
+                <div class="metric-row"><span>Finance Advisory</span><span class="metric-value">Available</span></div>
+                <div class="metric-row"><span>Premium Showroom Access</span><span class="metric-value">Priority</span></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+st.markdown(
+    """
+    <div class="footer-section">
+        <div class="footer-copy">
+            <div class="brand-wrap" style="margin-bottom: 10px;">
+                <div class="logo-badge">MS</div>
+                <div class="brand-copy">
                     <strong>Maruti Suzuki</strong>
                     <span>Premium Mobility</span>
                 </div>
             </div>
-            <p class="footer-copy">Premium contact: support@marutisuzuki.in | +91 1800 200 4000</p>
-            <p class="footer-copy">Head Office: Plot 1, Nelson Mandela Road, New Delhi — India's trusted automotive partner.</p>
+            <p>Contact: customer.care@marutisuzuki.com | +91 1800 200 4000</p>
+            <p>Head Office: Plot No. 1, Nelson Mandela Road, New Delhi, India.</p>
         </div>
-        <div class="footer-meta">
-            <div class="social-row">
-                <div class="social-icon">f</div>
-                <div class="social-icon">X</div>
-                <div class="social-icon">in</div>
-                <div class="social-icon">▶</div>
+        <div class="footer-copy">
+            <div class="social-badges">
+                <span>f</span>
+                <span>X</span>
+                <span>in</span>
+                <span>▶</span>
             </div>
-            <p class="footer-copy">© 2026 Maruti Suzuki India Limited. All rights reserved.</p>
+            <p style="margin-top: 10px;">© 2026 Maruti Suzuki India Limited. All rights reserved.</p>
         </div>
     </div>
     """,
